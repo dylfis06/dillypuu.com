@@ -29,7 +29,7 @@ DillySync keeps a folder in sync across multiple computers, using a small Docker
 
 ## How it's deployed
 
-Docker Compose in CT 109 (piProjects). `sync.dillypuu.com` is routed through the [Cloudflare Tunnel](/docs/tunnel-and-caddy/). The data volume is backed up before every upgrade, and the server migrates older data automatically on startup.
+Docker Compose in CT 109 (piProjects). `sync.dillypuu.com` is routed through the [Cloudflare Tunnel](/docs/tunnel-and-caddy/). The server migrates older data automatically on startup.
 
 ## Testing
 

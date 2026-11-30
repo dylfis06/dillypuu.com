@@ -22,7 +22,7 @@ Sharing one engine means a rule only gets written once, and the iPhone and the b
 
 ## How it's deployed
 
-CT 110 runs three containers with Docker Compose: nginx serving the web client, the Vapor server (bound to localhost and reached only through nginx), and Postgres. `hex.dillypuu.com` is a hostname on the [Cloudflare Tunnel](/docs/tunnel-and-caddy/). Database dumps are taken before upgrades.
+CT 110 runs three containers with Docker Compose: nginx serving the web client, the Vapor server (bound to localhost and reached only through nginx), and Postgres. `hex.dillypuu.com` is a hostname on the [Cloudflare Tunnel](/docs/tunnel-and-caddy/).
 
 ## Testing
 
