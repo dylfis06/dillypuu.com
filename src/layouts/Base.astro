@@ -1,0 +1,61 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Dylan Fish",
+  description = "Dylan Fish: CS student who builds software and runs the homelab it lives on.",
+} = Astro.props;
+
+const path = Astro.url.pathname;
+const built = new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+const nav = [
+  { href: "/#projects", label: "projects" },
+  { href: "/#services", label: "services" },
+  { href: "/#status", label: "status" },
+  { href: "/docs/", label: "docs" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0f1420" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title === "Dylan Fish" ? "Dylan Fish · dillypuu" : `${title} · dillypuu`}</title>
+  </head>
+  <body>
+    <header class="wrap site-nav">
+      <a class="logo" href="/">dilly<span>puu</span></a>
+      <nav aria-label="Main">
+        <ul>
+          {nav.map((l) => (
+            <li>
+              <a href={l.href} aria-current={l.href === "/docs/" && path.startsWith("/docs") ? "page" : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <slot />
+    </main>
+
+    <footer class="wrap site-footer">
+      <p>© {new Date().getFullYear()} Dylan Fish. Hand-built, self-hosted, occasionally rebooted.</p>
+      <p>
+        <a href="https://github.com/dylfis06/dillypuu.com">Source on GitHub</a>. Last built {built}.
+      </p>
+    </footer>
+  </body>
+</html>

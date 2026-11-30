@@ -1,0 +1,64 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const all = (await getCollection("docs")).sort((a, b) => a.data.order - b.data.order);
+const groups = [
+  { label: "Guides", list: all.filter((d) => !d.id.startsWith("services/")) },
+  { label: "Service write-ups", list: all.filter((d) => d.id.startsWith("services/")) },
+];
+---
+
+<Base title="Docs" description="How dillypuu.com and the homelab behind it are built.">
+  <p class="mono crumb"><a href="/">~</a>/docs</p>
+  <h1>Docs</h1>
+  <p class="muted intro">How this site and the homelab behind it are put together. Written for future me, readable by anyone.</p>
+
+  {groups.map((g) => (
+    <section>
+      <h2>{g.label}</h2>
+      <ul>
+        {g.list.map((d) => (
+          <li>
+            <a href={`/docs/${d.id}/`}>{d.data.title}</a>
+            <span class="muted">{d.data.description}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .crumb {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 2rem 0 0.5rem;
+  }
+  h1 {
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    margin: 0 0 0.75rem;
+  }
+  .intro {
+    margin: 0 0 1rem;
+  }
+  section {
+    margin-top: 2.75rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: flex;
+    flex-direction: column;
+    padding: 0.6rem 0;
+  }
+  li a {
+    font-family: var(--mono);
+  }
+  li .muted {
+    font-size: 0.92rem;
+  }
+</style>

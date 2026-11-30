@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Not found">
+  <section>
+    <p class="mono"><span class="ps1">dylan@dillypuu:~$</span> cd <span id="path">this-page</span></p>
+    <p class="mono err">bash: cd: no such file or directory</p>
+    <p>That page doesn't exist, or it moved when I rebuilt the site.</p>
+    <p class="mono"><a href="/">cd ~</a>&nbsp;&nbsp;&nbsp;<a href="/docs/">cd docs</a></p>
+  </section>
+</Base>
+
+<script>
+  document.getElementById("path")!.textContent = location.pathname;
+</script>
+
+<style>
+  section {
+    margin-top: 4rem;
+  }
+  .ps1 {
+    color: var(--amber);
+  }
+  .err {
+    color: var(--down);
+  }
+</style>
