@@ -49,9 +49,10 @@ const services = [
 ];
 
 const checks = [
-  { name: "dillypuu.com", url: "https://dillypuu.com/" },
-  { name: "hex.dillypuu.com", url: "https://hex.dillypuu.com/" },
-  { name: "sync.dillypuu.com", url: "https://sync.dillypuu.com/" },
+  // Each site is probed by loading a real asset it serves (see script below).
+  { name: "dillypuu.com", url: "https://dillypuu.com/favicon.svg" },
+  { name: "hex.dillypuu.com", url: "https://hex.dillypuu.com/icon-180.png" },
+  { name: "sync.dillypuu.com", url: "https://sync.dillypuu.com/portal.css" },
   { name: "mc.dillypuu.com", url: "https://api.mcsrvstat.us/3/mc.dillypuu.com", kind: "mc" },
 ];
 
@@ -151,6 +152,20 @@ const docs = (await getCollection("docs"))
 </Base>
 
 <script>
+  // Load a real image/stylesheet from the site: it only fires `load` on a genuine 2xx asset, so a
+  // Cloudflare 502 page (origin down behind the tunnel) counts as down, unlike a no-cors fetch.
+  const probe = (url: string) =>
+    new Promise((ok, fail) => {
+      const src = `${url}?t=${Date.now()}`; // skip the browser cache
+      const el = url.endsWith(".css")
+        ? Object.assign(document.createElement("link"), { rel: "stylesheet", media: "not all", href: src })
+        : Object.assign(new Image(), { src });
+      el.onload = () => (el.remove(), ok(null));
+      el.onerror = () => (el.remove(), fail());
+      if (el instanceof HTMLLinkElement) document.head.append(el);
+      setTimeout(fail, 5000);
+    });
+
   for (const row of document.querySelectorAll<HTMLElement>("[data-check]")) {
     const label = row.querySelector(".st-state")!;
     const t0 = performance.now();
@@ -162,10 +177,7 @@ const docs = (await getCollection("docs"))
               if (!j.online) throw new Error("offline");
               return `up, ${j.players?.online ?? 0}/${j.players?.max ?? "?"} players`;
             })
-        : // no-cors: we can't read the response, but getting one at all means the site is up
-          fetch(row.dataset.check!, { mode: "no-cors", cache: "no-store", signal: AbortSignal.timeout(5000) }).then(
-            () => `up, ${Math.round(performance.now() - t0)} ms`,
-          );
+        : probe(row.dataset.check!).then(() => `up, ${Math.round(performance.now() - t0)} ms`);
     check.then(
       (text) => ((row.dataset.state = "up"), (label.textContent = text)),
       () => ((row.dataset.state = "down"), (label.textContent = "unreachable")),

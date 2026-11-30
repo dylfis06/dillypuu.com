@@ -52,7 +52,7 @@ Projects and services on the home page are plain arrays at the top of `index.ast
 
 The status panel on the home page runs in your browser when the page loads:
 
-- For websites it does `fetch(url, { mode: "no-cors" })` with a 5-second timeout. In `no-cors` mode the browser won't let the script read the response, but getting any response at all means the server is reachable. Network failures and timeouts mean it isn't. The latency shown is that request's round-trip time.
+- For websites it loads a small real file each site serves (an icon or a stylesheet), with a 5-second timeout. Browsers only fire `load` when they get a genuine image or stylesheet back. If a container is down, Cloudflare answers with an HTML error page instead, and the check correctly reports it as down. A plain `no-cors` fetch would count that error page as "up". The latency shown is that request's round-trip time.
 - Browsers can't speak the Minecraft protocol, so the game server is checked through the public [mcsrvstat.us](https://mcsrvstat.us) API, which also returns the player count.
 - Proxmox and WireGuard are intentionally not reachable from the internet, so they're marked private instead of showing a fake green dot.
 
