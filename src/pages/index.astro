@@ -1,10 +1,6 @@
 ---
-import fs from "node:fs";
 import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
-
-// Resume button appears only once public/resume.pdf exists, so it's never a dead link.
-const hasResume = fs.existsSync("public/resume.pdf");
 
 const projects = [
   {
@@ -72,9 +68,7 @@ const docs = (await getCollection("docs"))
     </p>
     <div class="actions">
       <a class="btn primary" href="https://github.com/dylfis06">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/dylanjfish/">LinkedIn</a>
-      {hasResume && <a class="btn" href="/resume.pdf">Resume (PDF)</a>}
-    </div>
+      <a class="btn" href="https://www.linkedin.com/in/dylanjfish/">LinkedIn</a>    </div>
 
     <p class="prompt mono"><span class="ps1">dylan@dillypuu:~$</span> cat about-this-site</p>
     <p class="about">

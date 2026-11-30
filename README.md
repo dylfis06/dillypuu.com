@@ -12,6 +12,4 @@ npm run build   # static build + dead-link check
 
 - Home page content (projects, services, status checks): arrays at the top of `src/pages/index.astro`
 - Docs: Markdown in `src/content/docs/`
-- Resume: drop a `resume.pdf` into `public/` and the button appears
-
 Deploy (on the server): `git pull && docker compose up -d --build website`
