@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # local tooling
 .claude/
+
+# resume is deployed to the server directly, never committed
+public/resume.pdf
